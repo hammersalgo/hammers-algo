@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hammer's Algo VIP Picks</title>
+<meta name="description" content="Today's college basketball spread plays from Hammer's Algo.">
+<meta property="og:title" content="Hammer's Algo VIP Picks, Nov 30">
+<meta property="og:description" content="Today's strong system plays and the full board.">
+<meta property="og:image" content="https://slamminsammy10.github.io/hammers-algo/plays.png?v=202611301321">
+<meta property="og:url" content="https://slamminsammy10.github.io/hammers-algo/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@HammersThots">
+<meta name="twitter:image" content="https://slamminsammy10.github.io/hammers-algo/plays.png?v=202611301321">
+<link rel="icon" href="logo.png">
+<style>
+:root{--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-radius:10px;--cds-pad-lg:16px;
+--cds-font-size-heading:22px;--cds-font-size-caption:14px;--cds-font-weight-medium:600;
+--font-anthropic-serif:Georgia,serif;--color-bg:#0b1d33;--cds-surface-popover:#0f2540;--cds-border:#23507a;
+--cds-shadow-popover:0 8px 24px rgba(0,0,0,.45);color-scheme:dark}
+html{background:#061224}
+body{margin:0;padding:clamp(0px,2vw,24px);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#eef6f8;background:#061224}
+.wrap{max-width:1180px;margin:0 auto}
+.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;border-radius:6px;background:rgba(255,255,255,.08)}
+.sitefoot{max-width:1180px;margin:14px auto 0;color:#a9bfcc;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 16px 24px}
+.sitefoot a{color:#3fd6cf}
+@media (max-width:600px){body{padding:0}.cv{border-radius:0!important}}
+</style>
+</head><body><div class="wrap">
+<script>
+/* Minimal stand-in for the Data artifact runtime: loads the JSON files and runs the page's draw functions. */
+window.dash=(()=>{const fns={},data={};const files={slate:'data/vip_slate.json',vip_record:'data/vip_record.json',systems:'data/systems.json',backtest:'data/backtest.json'};
+const run=n=>document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{try{fns[n](el)}catch(e){console.error(n,e)}});
+const api={draw(n,f){if(f)fns[n]=f;if(fns[n]&&document.readyState!=='loading')run(n)},data(n){return data[n]||{status:'loading'}}};
+const v='202611301321';
+Promise.all(Object.entries(files).map(([k,u])=>fetch(u+'?v='+v).then(r=>r.json()).then(d=>{data[k]={status:'ok',data:d}}).catch(()=>{data[k]={status:'error'}})))
+ .then(()=>{const go=()=>Object.keys(fns).forEach(run);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
+return api})();
+</script>
+<style>
+.cv{--acc:var(--color-ok);font-variant-numeric:normal}
+.cv h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.01em;margin:0 0 6px}
+.cv h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.cv .lede{font-size:17px;max-width:70ch;margin:0 0 var(--cds-gap-lg)}
+.cv .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.cv .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-xl)}
+.cv .kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.cv .kpi b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.cv .kpi span{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cv section{margin-bottom:var(--cds-gap-xl)}
+.cv .ladder{position:relative;min-height:200px}
+.cv .lrow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--color-border-line)}
+.cv .lname{font-size:14px;line-height:1.25}
+.cv .lname small{display:block;color:var(--color-fg-muted);font-size:12.5px}
+.cv .track{position:relative;height:28px}
+.cv .track .zero{position:absolute;top:0;bottom:0;width:2px;background:var(--color-fg)}
+.cv .track .seg{position:absolute;top:12px;height:4px;background:color-mix(in srgb,var(--acc) 35%,transparent);border-radius:2px}
+.cv .mk{position:absolute;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;border:2px solid var(--color-bg)}
+.cv .mk.m{background:var(--acc);width:16px;height:16px}
+.cv .mk.k{background:var(--cds-chart-muted);border-radius:2px}
+.cv .mk.t{background:transparent;border:2px solid var(--color-fg-muted)}
+.cv .axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px}
+.cv .axis div{position:relative;height:20px;font-size:12.5px;color:var(--color-fg-muted)}
+.cv .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cv .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--color-fg-muted);margin:4px 0 10px}
+.cv .legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+.cv .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;z-index:5;max-width:260px}
+.cv .scroll{overflow-x:auto}
+.cv .boardbox{max-height:min(75vh,760px);overflow:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.cv .boardbox thead th{position:sticky;top:0;z-index:2;background:var(--color-bg);box-shadow:inset 0 -1px 0 var(--color-border-line)}
+@media print{.cv .boardbox{max-height:none;overflow:visible}}
+.cv table{border-collapse:collapse;width:100%;font-size:14px}
+.cv th,.cv td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cv th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:12.5px;cursor:pointer}
+.cv th:first-child,.cv td:first-child,.cv td.l,.cv th.l{text-align:left}
+.cv td.l{white-space:normal;min-width:12em}
+.cv td.l:not(:nth-child(2)):not(.pick){min-width:0;white-space:nowrap}
+.cv td.mdl{font-weight:var(--cds-font-weight-medium)}
+.cv td.pick{font-weight:var(--cds-font-weight-medium);white-space:normal;min-width:11em}
+.cv .note{display:block;font-weight:400;color:var(--color-fg-muted);font-size:12.5px}
+.cv .note.warn{color:var(--color-warn)}
+.cv .pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.cv .pill.no{background:color-mix(in srgb,var(--color-fg-muted) 14%,transparent)}
+.cv .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:var(--cds-gap-xl)}
+.cv .kept{color:var(--color-ok)}
+.cv .drop{color:var(--color-fg-muted)}
+.cv details{margin-top:var(--cds-gap-md);font-size:15px;max-width:80ch}
+.cv details li{margin-bottom:6px}
+/* VOICE occasion-leaning work page for bettors
+   IDEA the logo's arena badge: deep navy court, aqua shark, orange ball
+   PICTURE the strong-play cards and the edge ladder
+   COLOUR navy #071427 ground, ink #eef6f8, aqua #3fd6cf, teal #1aa6a3, orange #f47c20
+   TYPE heavy condensed system display (Impact / Arial Black) + system sans
+   LAYOUT logo and title band, stat strip, play cards, then tables */
+.cv{--color-bg:#0b1d33;--color-fg:#eef6f8;--color-fg-muted:#a9bfcc;--color-border-line:#1f3a57;--color-panel:#0f2540;--color-ok:#3fd6cf;--acc:#3fd6cf;--color-warn:#ffb067;--cds-chart-muted:#f47c20;--orange:#f47c20;--aqua:#3fd6cf;--teal:#1aa6a3;color:var(--color-fg);background:radial-gradient(1200px 500px at 50% -10%,#14365a 0%,#0a1a30 45%,#061224 100%);border-radius:16px;padding:clamp(16px,3vw,36px);color-scheme:dark}
+.cv .hero{display:flex;align-items:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap;margin-bottom:var(--cds-gap-xl);padding-bottom:var(--cds-gap-lg);border-bottom:2px solid var(--teal)}
+.cv .hero img{width:clamp(110px,18vw,170px);height:auto;border-radius:50%;flex:none;filter:drop-shadow(0 0 18px rgba(63,214,207,.35))}
+.cv .hero .tx{flex:1 1 16em}
+.cv h1{font-family:Impact,"Arial Black","Helvetica Neue",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(34px,5.4vw,60px);line-height:1;margin:0 0 8px;color:#fff;text-shadow:0 2px 0 #0d5f66,0 0 24px rgba(63,214,207,.35)}
+.cv h1 em{font-style:normal;color:var(--aqua)}
+.cv .lede{color:var(--color-fg-muted);font-size:18px;margin:0}
+.cv .lede b{color:var(--orange)}
+.cv h2{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(22px,2.6vw,28px);font-weight:900;color:#fff;margin:0 0 6px}
+.cv h2::after{content:"";display:block;width:56px;height:4px;background:var(--orange);border-radius:2px;margin-top:6px}
+.cv .kpi{background:linear-gradient(180deg,#123056,#0c2240);border:1px solid #23507a;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cv .kpi b{font-family:Impact,"Arial Black",sans-serif;font-weight:900;color:var(--aqua);font-size:clamp(30px,3.6vw,42px)}
+.cv .kpi:last-child b{color:var(--orange)}
+.cv .kpi span{color:#c9d9e2}
+.cv .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));gap:var(--cds-gap-md)}
+.cv .card{position:relative;background:linear-gradient(160deg,#133a5f 0%,#0c223f 70%);border:1px solid #2a6a8a;border-radius:14px;padding:16px 16px 14px;box-shadow:0 0 0 1px rgba(63,214,207,.15),0 8px 24px rgba(0,0,0,.35);overflow:hidden}
+.cv .card::before{content:"";position:absolute;right:-30px;top:-30px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a45,#d9610f 70%);opacity:.18}
+.cv .card .pk{font-family:Impact,"Arial Black",sans-serif;font-size:26px;line-height:1.05;color:#fff;text-transform:uppercase}
+.cv .card .gm{color:var(--color-fg-muted);font-size:14px;margin:4px 0 12px}
+.cv .card .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cv .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(63,214,207,.16);color:var(--aqua);border:1px solid rgba(63,214,207,.45);white-space:nowrap}
+.cv .chip.o{background:rgba(244,124,32,.18);color:#ffb067;border-color:rgba(244,124,32,.6)}
+.cv .chip.g{background:rgba(255,255,255,.06);color:#c9d9e2;border-color:rgba(255,255,255,.15)}
+.cv .boardbox,.cv .scroll{border-color:#23507a}
+.cv .boardbox thead th,.cv thead th{background:#0d2745;color:var(--aqua);text-transform:uppercase;letter-spacing:.03em;font-size:12px}
+.cv td{border-bottom-color:#1a3352}
+.cv tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.cv tbody tr:hover{background:rgba(63,214,207,.08)}
+.cv td.mdl,.cv td.pick{color:#fff}
+.cv .pill{background:rgba(244,124,32,.22);color:#ffb067;font-weight:700}
+.cv .track .zero{background:#c9d9e2}
+.cv .track .seg{background:rgba(63,214,207,.45);height:6px;top:11px}
+.cv .mk.m{background:var(--orange);border-color:#0b1d33;box-shadow:0 0 10px rgba(244,124,32,.6)}
+.cv .mk.t{border-color:var(--aqua)}
+.cv .lrow{border-bottom-color:#1a3352}
+.cv .rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:var(--cds-gap-md)}
+.cv .recc{background:linear-gradient(180deg,#123056,#0c2240);border:1px solid #23507a;border-radius:14px;padding:16px 18px}
+.cv .recc h3{margin:0 0 6px;font-size:15px;color:#c9d9e2;font-weight:600}
+.cv .recc .big{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(36px,5vw,52px);line-height:1;color:#fff}
+.cv .recc .big small{font-size:.45em;color:var(--aqua);margin-left:8px}
+.cv .recc .u{margin-top:6px;color:var(--orange);font-weight:700}
+.cv .foot{color:var(--color-fg-muted);font-size:13px;margin:0}
+</style>
+<div class="cv">
+  <header class="hero" id="title">
+    <img src="logo.png" alt="Algo Official Play logo, @HammersThots">
+    <div class="tx"><h1>Hammer's Algo <em>VIP Picks</em></h1>
+    <p class="lede" id="date-line">College basketball spreads, <b><span id="board-date">Nov 30</span></b></p></div>
+  </header>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi"><b data-draw="k_games" data-source="slate" class="dash-skeleton"></b><span>D-I games with a line today</span></div>
+    <div class="kpi"><b data-draw="k_plays" class="dash-skeleton"></b><span>Edges of 3+ points vs consensus</span></div>
+    <div class="kpi"><b data-draw="k_top" class="dash-skeleton"></b><span>Largest edge, points</span></div>
+    <div class="kpi"><b data-draw="k_ats" data-source="backtest" class="dash-skeleton"></b><span>Backtest cover rate on 3+ point edges, 2025-26</span></div>
+  </div>
+
+  <section id="systems">
+    <h2>Strong system plays</h2>
+    <p class="sub">Today's plays with a 3 to 8 point edge against the consensus line. Games that have tipped off drop off this list.</p>
+    <div class="cards" data-draw="sys" data-source="slate" id="sys-cards"></div>
+    <p class="sub" data-draw="sys_empty" hidden></p>
+  </section>
+  <section id="board">
+    <h2>Full board, ranked by value</h2>
+    <p class="sub">Every spread is shown as the team that source favors, with its line: "Army -7.5" means Army is favored by 7.5. Edge is how many points of value the model sees on the pick against the consensus line. Money / bets is Action Network's share of money and of bets on each side when the board was built. "Money angle" marks a play where the other side's money share is 15+ points above its bet share; last season our 3 to 8 point plays covered 62.9% in that spot, on only 70 games. Tap a column head to sort. Scroll inside the table to keep the headings in view.</p>
+    <div class="scroll boardbox">
+      <table data-source="slate" data-row-key="game" id="board-table">
+        <thead><tr>
+          <th data-field="rank" data-k="rank">#</th>
+          <th class="l" data-field="game" data-k="game">Game</th>
+          <th class="l" data-field="pick" data-k="pick">Pick</th>
+          <th class="l" data-field="edge" data-k="edge">Edge (pts)</th>
+          <th data-field="cover_prob" data-k="cover_prob">Cover %</th>
+          <th data-field="market_line" data-k="market_line" class="l">Consensus fav</th>
+          <th data-field="dk_line" data-k="dk_line" class="l">DK fav</th>
+          <th data-field="model_line" data-k="model_line" class="l">Model fav</th>
+          <th data-field="tv_line" data-k="tv_line" class="l">Torvik fav</th>
+          <th data-field="proj_score" data-k="proj_score" class="l">Model score</th>
+          <th data-field="split_gap" data-k="split_gap" class="l">Money / bets</th>
+        </tr></thead>
+        <tbody data-draw="board"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ladder-sec">
+    <h2>Where the model and Torvik sit against the market</h2>
+    <p class="sub">Top 15 edges. Zero is the consensus line; points to the right favor the model's pick.</p>
+    <div class="legend"><span><i style="background:#f47c20"></i>Model</span><span><i style="border:2px solid var(--color-fg-muted)"></i>Torvik T-Rank</span></div>
+    <div class="ladder" data-draw="ladder" data-source="slate" role="img" aria-label="Edge versus consensus line for the top games"></div>
+  </section>
+
+  <section id="record">
+    <h2>Season record</h2>
+    <p class="sub">Every pick from Nov 29 on, graded against the line shown on the board that morning. Units assume 1 unit to win 0.91 at -110.</p>
+    <div class="rec" data-draw="record" data-source="vip_record" id="record-cards"></div>
+  </section>
+  <p class="foot">Lines move, so check the number before you bet. At -110 you need 52.4% to break even.</p>
+</div>
+<script>
+{
+const fmt=(v,d=1)=>v==null||v===''||isNaN(+v)?'—':(+v>0?'+':'')+(+v).toFixed(d);
+const num=v=>v==null||v===''?null:+v;
+const short=n=>String(n||'').replace(/ State$/,' St.').replace('Texas–Rio Grande Valley','UTRGV').replace('Nevada–Las Vegas','UNLV').replace('North Carolina','N.C.').replace('Southeast Missouri St.','SE Missouri St.');
+const fav=(x,l)=>{l=num(l);if(l==null)return '—';if(l===0)return "Pick'em";return (l<0?short(x.home):short(x.away))+' -'+Math.abs(l).toFixed(1)};
+window.cvSort={k:'rank',dir:1};
+function rows(){const s=dash.data('slate');return s.status==='ok'?s.data:null}
+dash.draw('k_games',el=>{const r=rows();el.classList.toggle('dash-skeleton',!r);el.textContent=r?String(r.filter(x=>num(x.market_line)!=null).length):''});
+dash.draw('k_plays',el=>{const r=rows();el.classList.toggle('dash-skeleton',!r);el.textContent=r?String(r.filter(x=>num(x.edge)>=3).length):''});
+dash.draw('k_top',el=>{const r=rows();el.classList.toggle('dash-skeleton',!r);if(!r)return;const m=Math.max(...r.map(x=>num(x.edge)||0));el.textContent=m.toFixed(1)});
+dash.draw('k_ats',el=>{const b=dash.data('backtest');const ok=b.status==='ok';el.classList.toggle('dash-skeleton',!ok);if(!ok)return;
+  const x=b.data.find(r=>r.headline==='yes'||r.headline===true);el.textContent=x?(+x.ats3).toFixed(1)+'%':'—'});
+dash.draw('ladder',el=>{const r=rows();if(!r){el.textContent='—';return}
+  const top=r.filter(x=>num(x.edge)!=null).slice(0,15);
+  const vals=top.flatMap(x=>[+x.edge,num(x.tv_edge_for_pick)]).filter(v=>v!=null);
+  const lo=Math.min(-4,Math.floor(Math.min(...vals))-1),hi=Math.max(6,Math.ceil(Math.max(...vals))+1);
+  const pct=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+  el.replaceChildren();
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;
+  for(const x of top){
+    const row=document.createElement('div');row.className='lrow';
+    const nm=document.createElement('div');nm.className='lname';nm.textContent=`${x.pick} ${fmt(x.pick_line)}`;
+    const sm=document.createElement('small');sm.textContent=x.game;nm.appendChild(sm);
+    const tr=document.createElement('div');tr.className='track';
+    const z=document.createElement('div');z.className='zero';z.style.left=pct(0);tr.appendChild(z);
+    const sg=document.createElement('div');sg.className='seg';sg.style.left=pct(0);sg.style.width=`calc(${pct(+x.edge)} - ${pct(0)})`;tr.appendChild(sg);
+    const add=(v,c,lab)=>{if(v==null)return;const m=document.createElement('div');m.className='mk '+c;m.style.left=pct(v);
+      m.onmouseenter=()=>{tip.hidden=false;tip.textContent=`${lab}: ${fmt(v)} pts vs consensus for ${x.pick}`;const b=el.getBoundingClientRect(),mb=m.getBoundingClientRect();tip.style.left=Math.min(mb.left-b.left+10,b.width-250)+'px';tip.style.top=(mb.top-b.top-40)+'px'};
+      m.onmouseleave=()=>{tip.hidden=true};tr.appendChild(m)};
+    add(num(x.tv_edge_for_pick),'t','Torvik');add(+x.edge,'m','Model');
+    row.append(nm,tr);el.appendChild(row);
+  }
+  const ax=document.createElement('div');ax.className='axis';const sp=document.createElement('div');const t=document.createElement('div');
+  const step=(hi-lo)>16?4:2;for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const s=document.createElement('span');s.style.left=pct(v);s.textContent=(v>0?'+':'')+v;t.appendChild(s)}
+  ax.append(sp,t);el.appendChild(ax);el.appendChild(tip);
+});
+function sysOf(x){const sy=dash.data('systems');if(sy.status!=='ok'||num(x.edge)==null||num(x.tv_edge_for_pick)==null)return null;
+  const e=+x.edge,ag=+x.tv_edge_for_pick>0?'agrees':'disagrees';return sy.data.find(r=>e>=+r.lo&&e<+r.hi&&r.torvik===ag)||null}
+dash.draw('sys',box=>{const r=rows();box.replaceChildren();if(!r)return;
+  const now=Date.now();const list=r.filter(x=>!(x.flag||'').startsWith('Already')&&!(x.start&&Date.parse(x.start)<now)).map(x=>[x,sysOf(x)]).filter(([x,s])=>s&&s.qualifies==='yes').sort((a,b)=>b[0].edge-a[0].edge);
+  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+  for(const [x] of list){const c=el('div','card');c.dataset.where='game='+encodeURIComponent(x.game);
+    const pk=el('div','pk',`${short(x.pick)} ${fmt(x.pick_line)}`);pk.dataset.field='pick';pk.dataset.where='game='+encodeURIComponent(x.game);
+    const gm=el('div','gm',x.game+(x.tip?' · '+x.tip+' ET':''));
+    const row=el('div','row');const e=el('span','chip o',`Edge +${(+x.edge).toFixed(1)}`);e.dataset.field='edge';e.dataset.where='game='+encodeURIComponent(x.game);row.appendChild(e);
+    row.appendChild(el('span','chip',`Model ${fav(x,x.model_line)}`));row.appendChild(el('span','chip g',`KenPom ${fav(x,x.kp_line)}`));row.appendChild(el('span','chip g',`Torvik ${fav(x,x.tv_line)}`));
+    if(x.split_angle===true||x.split_angle==='True')row.appendChild(el('span','chip o','Money angle'));
+    c.append(pk,gm,row);box.appendChild(c)}
+  document.querySelectorAll('[data-draw="sys_empty"]').forEach(e=>{e.hidden=list.length>0});
+});
+dash.draw('sys_empty',el=>{el.textContent='No games on today\'s board fit a strong system yet.'});
+dash.draw('record',box=>{const s=dash.data('vip_record');box.replaceChildren();if(s.status!=='ok')return;
+  for(const x of s.data){const c=document.createElement('div');c.className='recc';c.dataset.where='group='+encodeURIComponent(x.group);
+    const h=document.createElement('h3');h.textContent=x.group;
+    const b=document.createElement('div');b.className='big';b.textContent=`${x.w}-${x.l}${+x.p?'-'+x.p:''}`;
+    const sm=document.createElement('small');sm.textContent=x.cover==null||x.cover===''?'':(+x.cover).toFixed(1)+'%';b.appendChild(sm);
+    const u=document.createElement('div');u.className='u';u.textContent=+x.bets?`${fmt(x.units,2)} units`:'No graded picks yet';
+    c.append(h,b,u);box.appendChild(c)}});
+dash.draw('board',tb=>{const r=rows();tb.replaceChildren();if(!r)return;
+  const k=cvSort.k,d=cvSort.dir;
+  const val=x=>k==='split_gap'?(x.opp_money==null?null:(+x.opp_money)-(+x.opp_tickets)):k==='proj_score'?num(x.proj_home_pts):(isNaN(+x[k])||x[k]==null||x[k]===''?x[k]:+x[k]);
+  const s=[...r].sort((a,b)=>{const A=val(a),B=val(b);if(A==null||A==='')return 1;if(B==null||B==='')return -1;return (A>B?1:A<B?-1:0)*d});
+  for(const x of s){const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(x.game);
+    const td=(t,c)=>{const e=document.createElement('td');if(c)e.className=c;e.textContent=t;tr.appendChild(e);return e};
+    td(x.rank??'—');
+    const g=td(x.game,'l');if(x.tip){const s=document.createElement('small');s.className='note';s.textContent=x.tip+' ET';g.appendChild(s)}
+    const pk=td(x.pick?`${short(x.pick)} ${fmt(x.pick_line)}`:'—','l pick');if(x.flag){const s=document.createElement('small');s.className='note warn';s.textContent=x.flag;pk.appendChild(s)}td(x.edge==null||x.edge===''?'—':`${short(x.pick)} +${(+x.edge).toFixed(1)}`,'l');
+    td(x.cover_prob==null||x.cover_prob===''?'—':(x.cover_prob*100).toFixed(0)+'%');
+    td(fav(x,x.market_line),'l');td(fav(x,x.dk_line),'l');td(fav(x,x.model_line),'l mdl');td(fav(x,x.tv_line),'l');
+    td(x.proj_home_pts==null?'—':`${short(x.away)} ${(+x.proj_away_pts).toFixed(0)}, ${short(x.home)} ${(+x.proj_home_pts).toFixed(0)}`,'l');
+    const sp=td('','l');if(x.pick_money!=null&&x.pick_money!==''){sp.textContent=`${short(x.pick)} ${x.pick_money}% $ · ${x.pick_tickets}% bets`;
+      const o=document.createElement('small');o.className='note';o.textContent=`Other side ${x.opp_money}% $ · ${x.opp_tickets}% bets`;sp.appendChild(o);
+      if(x.split_angle===true||x.split_angle==='True'){const p=document.createElement('span');p.className='pill';p.textContent='Money angle';p.title='Money is 15+ points above bets on the other side';sp.appendChild(document.createElement('br'));sp.appendChild(p)}}else sp.textContent='—';
+    tb.appendChild(tr)}
+});
+document.querySelectorAll('#board-table th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;cvSort.dir=cvSort.k===k?-cvSort.dir:(k==='rank'||k==='game'||k==='pick'?1:-1);cvSort.k=k;dash.draw('board')}));
+}
+</script>
+</div>
+<footer class="sitefoot"><span>Board built Nov 30, 1:21 PM ET.</span><a href="plays.png?v=202611301321">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
+</body></html>

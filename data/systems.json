@@ -1,0 +1,102 @@
+[
+ {
+  "band": "0-2",
+  "lo": 0,
+  "hi": 2,
+  "torvik": "disagrees",
+  "n": 857,
+  "cover": 51.7,
+  "system": "0-2 pt edge, Torvik disagrees",
+  "qualifies": "no"
+ },
+ {
+  "band": "0-2",
+  "lo": 0,
+  "hi": 2,
+  "torvik": "agrees",
+  "n": 2405,
+  "cover": 49.2,
+  "system": "0-2 pt edge, Torvik agrees",
+  "qualifies": "no"
+ },
+ {
+  "band": "2-3",
+  "lo": 2,
+  "hi": 3,
+  "torvik": "disagrees",
+  "n": 45,
+  "cover": 46.7,
+  "system": "2-3 pt edge, Torvik disagrees",
+  "qualifies": "no"
+ },
+ {
+  "band": "2-3",
+  "lo": 2,
+  "hi": 3,
+  "torvik": "agrees",
+  "n": 743,
+  "cover": 49.0,
+  "system": "2-3 pt edge, Torvik agrees",
+  "qualifies": "no"
+ },
+ {
+  "band": "3-5",
+  "lo": 3,
+  "hi": 5,
+  "torvik": "disagrees",
+  "n": 9,
+  "cover": 88.9,
+  "system": "3-5 pt edge, Torvik disagrees",
+  "qualifies": "yes"
+ },
+ {
+  "band": "3-5",
+  "lo": 3,
+  "hi": 5,
+  "torvik": "agrees",
+  "n": 476,
+  "cover": 55.7,
+  "system": "3-5 pt edge, Torvik agrees",
+  "qualifies": "yes"
+ },
+ {
+  "band": "5-8",
+  "lo": 5,
+  "hi": 8,
+  "torvik": "disagrees",
+  "n": 2,
+  "cover": 100.0,
+  "system": "5-8 pt edge, Torvik disagrees",
+  "qualifies": "yes"
+ },
+ {
+  "band": "5-8",
+  "lo": 5,
+  "hi": 8,
+  "torvik": "agrees",
+  "n": 98,
+  "cover": 52.0,
+  "system": "5-8 pt edge, Torvik agrees",
+  "qualifies": "yes"
+ },
+ {
+  "band": "8+",
+  "lo": 8,
+  "hi": 99,
+  "torvik": "disagrees",
+  "n": 0,
+  "cover": null,
+  "system": "8+ pt edge, Torvik disagrees",
+  "qualifies": "no"
+ },
+ {
+  "band": "8+",
+  "lo": 8,
+  "hi": 99,
+  "torvik": "agrees",
+  "n": 11,
+  "cover": 45.5,
+  "system": "8+ pt edge, Torvik agrees",
+  "qualifies": "no"
+ }
+]

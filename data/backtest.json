@@ -1,0 +1,90 @@
+[
+ {
+  "model": "Current (Nov 30): D-I only, schedule-adjusted, 50/50 with Torvik",
+  "window": "All held-out",
+  "model_mae": 8.92,
+  "line_mae": 8.85,
+  "ats3": 55.5,
+  "n3": 596,
+  "ats5": 52.3,
+  "n5": 111,
+  "headline": "yes"
+ },
+ {
+  "model": "Current (Nov 30): D-I only, schedule-adjusted, 50/50 with Torvik",
+  "window": "Nov 20 to Dec 31",
+  "model_mae": 9.26,
+  "line_mae": 9.12,
+  "ats3": 55.6,
+  "n3": 286,
+  "ats5": 50.6,
+  "n5": 89,
+  "headline": "no"
+ },
+ {
+  "model": "Same, without the Torvik blend",
+  "window": "All held-out",
+  "model_mae": 9.0,
+  "line_mae": 8.85,
+  "ats3": 52.8,
+  "n3": 911,
+  "ats5": 51.7,
+  "n5": 230,
+  "headline": "no"
+ },
+ {
+  "model": "Same, without the Torvik blend",
+  "window": "Nov 20 to Dec 31",
+  "model_mae": 9.34,
+  "line_mae": 9.12,
+  "ats3": 53.0,
+  "n3": 413,
+  "ats5": 51.4,
+  "n5": 177,
+  "headline": "no"
+ },
+ {
+  "model": "Original (Nov 28-29)",
+  "window": "All held-out",
+  "model_mae": 9.14,
+  "line_mae": 8.85,
+  "ats3": 52.3,
+  "n3": 1450,
+  "ats5": 53.2,
+  "n5": 530,
+  "headline": "no"
+ },
+ {
+  "model": "Original (Nov 28-29)",
+  "window": "Nov 20 to Dec 31",
+  "model_mae": 9.61,
+  "line_mae": 9.12,
+  "ats3": 53.1,
+  "n3": 623,
+  "ats5": 52.1,
+  "n5": 336,
+  "headline": "no"
+ },
+ {
+  "model": "Torvik alone",
+  "window": "All held-out",
+  "model_mae": 9.02,
+  "line_mae": 8.85,
+  "ats3": 52.6,
+  "n3": 1078,
+  "ats5": 55.3,
+  "n5": 293,
+  "headline": "no"
+ },
+ {
+  "model": "Torvik alone",
+  "window": "Nov 20 to Dec 31",
+  "model_mae": 9.5,
+  "line_mae": 9.12,
+  "ats3": 50.2,
+  "n3": 400,
+  "ats5": 52.3,
+  "n5": 172,
+  "headline": "no"
+ }
+]
