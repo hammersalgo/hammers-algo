@@ -5,11 +5,11 @@
 <meta name="description" content="Today's college basketball spread plays from Hammer's Algo.">
 <meta property="og:title" content="Hammer's Algo VIP Picks, Nov 30">
 <meta property="og:description" content="Today's strong system plays and the full board.">
-<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202611301341">
+<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202611301342">
 <meta property="og:url" content="https://hammersalgo.github.io/hammers-algo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HammersThots">
-<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202611301341">
+<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202611301342">
 <link rel="icon" href="logo.png">
 <style>
 :root{--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-radius:10px;--cds-pad-lg:16px;
@@ -30,7 +30,7 @@ body{margin:0;padding:clamp(0px,2vw,24px);font:16px/1.45 system-ui,-apple-system
 window.dash=(()=>{const fns={},data={};const files={slate:'data/vip_slate.json',vip_record:'data/vip_record.json',systems:'data/systems.json',backtest:'data/backtest.json'};
 const run=n=>document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{try{fns[n](el)}catch(e){console.error(n,e)}});
 const api={draw(n,f){if(f)fns[n]=f;if(fns[n]&&document.readyState!=='loading')run(n)},data(n){return data[n]||{status:'loading'}}};
-const v='202611301341';
+const v='202611301342';
 Promise.all(Object.entries(files).map(([k,u])=>fetch(u+'?v='+v).then(r=>r.json()).then(d=>{data[k]={status:'ok',data:d}}).catch(()=>{data[k]={status:'error'}})))
  .then(()=>{const go=()=>Object.keys(fns).forEach(run);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
 return api})();
@@ -156,7 +156,7 @@ return api})();
   </section>
   <section id="board">
     <h2>Full board, ranked by value</h2>
-    <p class="sub">Every spread is shown as the team that source favors, with its line: "Army -7.5" means Army is favored by 7.5. Edge is how many points of value the model sees on the pick against the consensus line. Money / bets is Action Network's share of money and of bets on each side when the board was built. "Money angle" marks a play where the other side's money share is 15+ points above its bet share; last season our 3 to 8 point plays covered 62.9% in that spot, on only 70 games. Tap a column head to sort. Scroll inside the table to keep the headings in view.</p>
+    <p class="sub">Every spread is shown as the team that source favors, with its line: "Army -7.5" means Army is favored by 7.5. Edge is how many points of value the model sees on the pick against the consensus line. Agree counts how many of KenPom and Torvik also lean to the pick. Money / bets is Action Network's share of money and of bets on each side when the board was built. "Money angle" marks a play where the other side's money share is 15+ points above its bet share; last season our 3 to 8 point plays covered 62.9% in that spot, on only 70 games. Tap a column head to sort. Scroll inside the table to keep the headings in view.</p>
     <div class="scroll boardbox">
       <table data-source="slate" data-row-key="game" id="board-table">
         <thead><tr>
@@ -168,8 +168,10 @@ return api})();
           <th data-field="market_line" data-k="market_line" class="l">Consensus fav</th>
           <th data-field="dk_line" data-k="dk_line" class="l">DK fav</th>
           <th data-field="model_line" data-k="model_line" class="l">Model fav</th>
+          <th data-field="kp_line" data-k="kp_line" class="l">KenPom fav</th>
           <th data-field="tv_line" data-k="tv_line" class="l">Torvik fav</th>
           <th data-field="proj_score" data-k="proj_score" class="l">Model score</th>
+          <th data-field="agree" data-k="agree">Agree</th>
           <th data-field="split_gap" data-k="split_gap" class="l">Money / bets</th>
         </tr></thead>
         <tbody data-draw="board"></tbody>
@@ -260,8 +262,9 @@ dash.draw('board',tb=>{const r=rows();tb.replaceChildren();if(!r)return;
     const g=td(x.game,'l');if(x.tip){const s=document.createElement('small');s.className='note';s.textContent=x.tip+' ET';g.appendChild(s)}
     const pk=td(x.pick?`${short(x.pick)} ${fmt(x.pick_line)}`:'—','l pick');if(x.flag){const s=document.createElement('small');s.className='note warn';s.textContent=x.flag;pk.appendChild(s)}td(x.edge==null||x.edge===''?'—':`${short(x.pick)} +${(+x.edge).toFixed(1)}`,'l');
     td(x.cover_prob==null||x.cover_prob===''?'—':(x.cover_prob*100).toFixed(0)+'%');
-    td(fav(x,x.market_line),'l');td(fav(x,x.dk_line),'l');td(fav(x,x.model_line),'l mdl');td(fav(x,x.tv_line),'l');
+    td(fav(x,x.market_line),'l');td(fav(x,x.dk_line),'l');td(fav(x,x.model_line),'l mdl');td(fav(x,x.kp_line),'l');td(fav(x,x.tv_line),'l');
     td(x.proj_home_pts==null?'—':`${short(x.away)} ${(+x.proj_away_pts).toFixed(0)}, ${short(x.home)} ${(+x.proj_home_pts).toFixed(0)}`,'l');
+    const a=td('');if(x.agree!=null&&x.agree!==''){const p=document.createElement('span');p.className='pill'+(+x.agree?'':' no');p.textContent=`${x.agree} of 2`;a.appendChild(p)}else a.textContent='—';
     const sp=td('','l');if(x.pick_money!=null&&x.pick_money!==''){sp.textContent=`${short(x.pick)} ${x.pick_money}% $ · ${x.pick_tickets}% bets`;
       const o=document.createElement('small');o.className='note';o.textContent=`Other side ${x.opp_money}% $ · ${x.opp_tickets}% bets`;sp.appendChild(o);
       if(x.split_angle===true||x.split_angle==='True'){const p=document.createElement('span');p.className='pill';p.textContent='Money angle';p.title='Money is 15+ points above bets on the other side';sp.appendChild(document.createElement('br'));sp.appendChild(p)}}else sp.textContent='—';
@@ -271,5 +274,5 @@ document.querySelectorAll('#board-table th[data-k]').forEach(th=>th.addEventList
 }
 </script>
 </div>
-<footer class="sitefoot"><span>Board built Nov 30, 1:41 PM ET.</span><a href="plays.png?v=202611301341">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
+<footer class="sitefoot"><span>Board built Nov 30, 1:42 PM ET.</span><a href="plays.png?v=202611301342">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
 </body></html>
