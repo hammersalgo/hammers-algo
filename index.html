@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hammer's Algo VIP Picks</title>
 <meta name="description" content="Today's college basketball spread plays from Hammer's Algo.">
-<meta property="og:title" content="Hammer's Algo VIP Picks, Dec 2">
+<meta property="og:title" content="Hammer's Algo VIP Picks, Dec 3">
 <meta property="og:description" content="Today's Hammer's System Plays and the full board.">
-<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612021325">
+<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612030308">
 <meta property="og:url" content="https://hammersalgo.github.io/hammers-algo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HammersThots">
-<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612021325">
+<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612030308">
 <link rel="icon" href="logo.png">
 <style>
 :root{--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-radius:10px;--cds-pad-lg:16px;
@@ -30,7 +30,7 @@ body{margin:0;padding:clamp(0px,2vw,24px);font:16px/1.45 system-ui,-apple-system
 window.dash=(()=>{const fns={},data={};const files={slate:'data/vip_slate.json',vip_record:'data/vip_record.json',systems:'data/systems.json',backtest:'data/backtest.json'};
 const run=n=>document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{try{fns[n](el)}catch(e){console.error(n,e)}});
 const api={draw(n,f){if(f)fns[n]=f;if(fns[n]&&document.readyState!=='loading')run(n)},data(n){return data[n]||{status:'loading'}}};
-const v='202612021325';
+const v='202612030308';
 Promise.all(Object.entries(files).map(([k,u])=>fetch(u+'?v='+v).then(r=>r.json()).then(d=>{data[k]={status:'ok',data:d}}).catch(()=>{data[k]={status:'error'}})))
  .then(()=>{const go=()=>Object.keys(fns).forEach(run);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
 return api})();
@@ -138,7 +138,7 @@ return api})();
   <header class="hero" id="title">
     <img src="logo.png" alt="Algo Official Play logo, @HammersThots">
     <div class="tx"><h1>Hammer's Algo <em>VIP Picks</em></h1>
-    <p class="lede" id="date-line">College basketball spreads, <b><span id="board-date">Dec 2</span></b></p></div>
+    <p class="lede" id="date-line">College basketball spreads, <b><span id="board-date">Dec 3</span></b></p></div>
   </header>
 
   <div class="kpis" id="kpis">
@@ -275,5 +275,5 @@ document.querySelectorAll('#board-table th[data-k]').forEach(th=>th.addEventList
 }
 </script>
 </div>
-<footer class="sitefoot"><span>Board built Dec 2, 1:25 PM ET.</span><a href="plays.png?v=202612021325">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
+<footer class="sitefoot"><span>Board built Dec 3, 3:08 AM ET.</span><a href="plays.png?v=202612030308">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
 </body></html>
