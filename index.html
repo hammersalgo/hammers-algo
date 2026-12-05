@@ -5,11 +5,11 @@
 <meta name="description" content="Today's college basketball spread plays from Hammer's Algo.">
 <meta property="og:title" content="Hammer's Algo VIP Picks, Dec 5">
 <meta property="og:description" content="Today's Hammer's System Plays and the full board.">
-<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612050951">
+<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612051014">
 <meta property="og:url" content="https://hammersalgo.github.io/hammers-algo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HammersThots">
-<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612050951">
+<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612051014">
 <link rel="icon" href="logo.png">
 <style>
 :root{--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-radius:10px;--cds-pad-lg:16px;
@@ -30,7 +30,7 @@ body{margin:0;padding:clamp(0px,2vw,24px);font:16px/1.45 system-ui,-apple-system
 window.dash=(()=>{const fns={},data={};const files={slate:'data/vip_slate.json',vip_record:'data/vip_record.json',systems:'data/systems.json',backtest:'data/backtest.json'};
 const run=n=>document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{try{fns[n](el)}catch(e){console.error(n,e)}});
 const api={draw(n,f){if(f)fns[n]=f;if(fns[n]&&document.readyState!=='loading')run(n)},data(n){return data[n]||{status:'loading'}}};
-const v='202612050951';
+const v='202612051014';
 Promise.all(Object.entries(files).map(([k,u])=>fetch(u+'?v='+v).then(r=>r.json()).then(d=>{data[k]={status:'ok',data:d}}).catch(()=>{data[k]={status:'error'}})))
  .then(()=>{const go=()=>Object.keys(fns).forEach(run);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
 return api})();
@@ -75,6 +75,8 @@ return api})();
 .cv td.l:not(:nth-child(2)):not(.pick){min-width:0;white-space:nowrap}
 .cv td.mdl{font-weight:var(--cds-font-weight-medium)}
 .cv td.pick{font-weight:var(--cds-font-weight-medium);white-space:normal;min-width:11em}
+.cv #board-table td.tm,.cv #board-table th.tm{min-width:0;width:1%;white-space:nowrap}
+.cv #board-table td.game{white-space:normal;min-width:12em}
 .cv .note{display:block;font-weight:400;color:var(--color-fg-muted);font-size:12.5px}
 .cv .note.warn{color:var(--color-warn)}
 .cv .pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
@@ -161,7 +163,7 @@ return api})();
       <table data-source="slate" data-row-key="game" id="board-table">
         <thead><tr>
           <th data-field="rank" data-k="rank">#</th>
-          <th class="l" data-field="start" data-k="start">Time (ET)</th>
+          <th class="l tm" data-field="start" data-k="start">Time (ET)</th>
           <th class="l" data-field="game" data-k="game">Game</th>
           <th class="l" data-field="pick" data-k="pick">Pick</th>
           <th class="l" data-field="edge" data-k="edge">Edge (pts)</th>
@@ -260,8 +262,8 @@ dash.draw('board',tb=>{const r=rows();tb.replaceChildren();if(!r)return;
   const s=[...r].sort((a,b)=>{const A=val(a),B=val(b);if(A==null||A==='')return 1;if(B==null||B==='')return -1;return (A>B?1:A<B?-1:0)*d});
   for(const x of s){const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(x.game);
     const td=(t,c)=>{const e=document.createElement('td');if(c)e.className=c;e.textContent=t;tr.appendChild(e);return e};
-    td(x.rank??'—');td(x.tip||'—','l');
-    td(x.game,'l');
+    td(x.rank??'—');td(x.tip||'—','l tm');
+    td(x.game,'l game');
     const pk=td(x.pick?`${short(x.pick)} ${fmt(x.pick_line)}`:'—','l pick');if(x.flag){const s=document.createElement('small');s.className='note warn';s.textContent=x.flag;pk.appendChild(s)}if(x.absence){const s=document.createElement('small');s.className='note warn';s.textContent='Absence: '+x.absence;s.title='Regulars (12+ min) who missed their most recent game(s), from ESPN box scores';pk.appendChild(s)}td(x.edge==null||x.edge===''?'—':`${short(x.pick)} +${(+x.edge).toFixed(1)}`,'l');
     td(x.cover_prob==null||x.cover_prob===''?'—':(x.cover_prob*100).toFixed(0)+'%');
     td(fav(x,x.market_line),'l');td(fav(x,x.dk_line),'l');td(fav(x,x.model_line),'l mdl');td(fav(x,x.kp_line),'l');td(fav(x,x.tv_line),'l');
@@ -276,5 +278,5 @@ document.querySelectorAll('#board-table th[data-k]').forEach(th=>th.addEventList
 }
 </script>
 </div>
-<footer class="sitefoot"><span>Board built Dec 5, 9:51 AM ET.</span><a href="plays.png?v=202612050951">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
+<footer class="sitefoot"><span>Board built Dec 5, 10:14 AM ET.</span><a href="plays.png?v=202612051014">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
 </body></html>
