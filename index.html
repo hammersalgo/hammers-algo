@@ -5,11 +5,11 @@
 <meta name="description" content="Today's college basketball spread plays from Hammer's Algo.">
 <meta property="og:title" content="Hammer's Algo VIP Picks, Dec 9">
 <meta property="og:description" content="Today's Hammer's System Plays and the full board.">
-<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612090405">
+<meta property="og:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612091418">
 <meta property="og:url" content="https://hammersalgo.github.io/hammers-algo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HammersThots">
-<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612090405">
+<meta name="twitter:image" content="https://hammersalgo.github.io/hammers-algo/plays.png?v=202612091418">
 <link rel="icon" href="logo.png">
 <style>
 :root{--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-radius:10px;--cds-pad-lg:16px;
@@ -30,7 +30,7 @@ body{margin:0;padding:clamp(0px,2vw,24px);font:16px/1.45 system-ui,-apple-system
 window.dash=(()=>{const fns={},data={};const files={slate:'data/vip_slate.json',vip_record:'data/vip_record.json',history:'data/vip_history.json',systems:'data/systems.json',backtest:'data/backtest.json'};
 const run=n=>document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{try{fns[n](el)}catch(e){console.error(n,e)}});
 const api={draw(n,f){if(f)fns[n]=f;if(fns[n]&&document.readyState!=='loading')run(n)},data(n){return data[n]||{status:'loading'}}};
-const v='202612090405';
+const v='202612091418';
 Promise.all(Object.entries(files).map(([k,u])=>fetch(u+'?v='+v).then(r=>r.json()).then(d=>{data[k]={status:'ok',data:d}}).catch(()=>{data[k]={status:'error'}})))
  .then(()=>{const go=()=>Object.keys(fns).forEach(run);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
 return api})();
@@ -148,19 +148,19 @@ return api})();
   <header class="hero" id="title">
     <img src="logo.png" alt="Algo Official Play logo, @HammersThots">
     <div class="tx"><h1>Hammer's Algo <em>VIP Picks</em></h1>
-    <p class="lede" id="date-line">College basketball spreads, <b><span id="board-date">Dec 9</span></b></p></div>
+    <p class="lede" id="date-line">College Basketball Spreads, <b><span id="board-date">Dec 9</span></b></p></div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Views">
-    <button role="tab" aria-selected="true" data-tab="today">Today's board</button>
-    <button role="tab" aria-selected="false" data-tab="hist">System Play history</button>
+    <button role="tab" aria-selected="true" data-tab="today">Today's Board</button>
+    <button role="tab" aria-selected="false" data-tab="hist">System Play History</button>
   </nav>
 
   <div class="kpis" id="kpis">
     <div class="kpi"><b data-draw="k_games" data-source="slate" class="dash-skeleton"></b><span>D-I games with a line today</span></div>
     <div class="kpi"><b data-draw="k_plays" class="dash-skeleton"></b><span>Edges of 3+ points vs consensus</span></div>
     <div class="kpi"><b data-draw="k_top" class="dash-skeleton"></b><span>Largest edge, points</span></div>
-    <div class="kpi"><b data-draw="k_ats" data-source="backtest" class="dash-skeleton"></b><span>Backtest cover rate on 3+ point edges, 2025-26</span></div>
+    <div class="kpi"><b data-draw="k_ats" data-source="history" class="dash-skeleton"></b><span>System Play cover rate since 11/29</span></div>
   </div>
 
   <section id="systems">
@@ -210,7 +210,7 @@ return api})();
   <p class="foot">Lines move, so check the number before you bet. At -110 you need 52.4% to break even.</p>
 
   <section id="history">
-    <h2>Hammer's System Play history</h2>
+    <h2>Hammer's System Play History</h2>
     <p class="sub">Every Hammer's System Play since Nov 29 with its grade against the line on that morning's board. Final margin is the pick's points scored minus the opponent's. CLV is how many points better our number was than DraftKings' closing line. Voided games (no action) are listed but not counted. Newest first; tap a column head to sort.</p>
     <p class="histsum" data-draw="hist_sum" data-source="history"></p>
     <div class="scroll boardbox">
@@ -232,8 +232,8 @@ function rows(){const s=dash.data('slate');return s.status==='ok'?s.data:null}
 dash.draw('k_games',el=>{const r=rows();el.classList.toggle('dash-skeleton',!r);el.textContent=r?String(r.filter(x=>num(x.market_line)!=null).length):''});
 dash.draw('k_plays',el=>{const r=rows();el.classList.toggle('dash-skeleton',!r);el.textContent=r?String(r.filter(x=>num(x.edge)>=3).length):''});
 dash.draw('k_top',el=>{const r=rows();el.classList.toggle('dash-skeleton',!r);if(!r)return;const m=Math.max(...r.map(x=>num(x.edge)||0));el.textContent=m.toFixed(1)});
-dash.draw('k_ats',el=>{const b=dash.data('backtest');const ok=b.status==='ok';el.classList.toggle('dash-skeleton',!ok);if(!ok)return;
-  const x=b.data.find(r=>r.headline==='yes'||r.headline===true);el.textContent=x?(+x.ats3).toFixed(1)+'%':'—'});
+dash.draw('k_ats',el=>{const s=dash.data('history');const ok=s.status==='ok';el.classList.toggle('dash-skeleton',!ok);if(!ok)return;
+  const w=s.data.filter(x=>x.result==='W').length,l=s.data.filter(x=>x.result==='L').length;el.textContent=w+l?(100*w/(w+l)).toFixed(1)+'%':'—'});
 dash.draw('ladder',el=>{const r=rows();if(!r){el.textContent='—';return}
   const top=r.filter(x=>num(x.edge)!=null).slice(0,15);
   const vals=top.flatMap(x=>[+x.edge,num(x.kp_edge_for_pick),num(x.tv_edge_for_pick)]).filter(v=>v!=null);
@@ -318,5 +318,5 @@ if(location.hash==='#history')setTab('hist');
 }
 </script>
 </div>
-<footer class="sitefoot"><span>Board built Dec 9, 4:05 AM ET.</span><a href="plays.png?v=202612090405">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
+<footer class="sitefoot"><span>Board built Dec 9, 2:18 PM ET.</span><a href="plays.png?v=202612091418">Today's plays graphic</a><a href="https://x.com/HammersThots">@HammersThots on X</a><span>For entertainment. Bet responsibly.</span></footer>
 </body></html>
