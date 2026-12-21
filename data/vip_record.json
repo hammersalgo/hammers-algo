@@ -1,20 +1,20 @@
 [
  {
   "group": "Hammer's System Plays",
-  "bets": 136,
-  "w": 80,
-  "l": 56,
+  "bets": 140,
+  "w": 81,
+  "l": 59,
   "p": 0,
-  "cover": 58.8,
-  "units": 16.73
+  "cover": 57.9,
+  "units": 14.64
  },
  {
   "group": "Every graded pick",
-  "bets": 817,
-  "w": 400,
-  "l": 416,
+  "bets": 850,
+  "w": 415,
+  "l": 434,
   "p": 1,
-  "cover": 49.0,
-  "units": -52.36
+  "cover": 48.9,
+  "units": -56.73
  }
 ]
